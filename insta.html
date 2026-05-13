@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+  <title>Student Registration</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+  <form name="studentForm" novalidate>
+
+    <!-- Name -->
+    <label>Name:</label>
+    <input type="text" name="name" ng-model="student.name" required>
+    <span style="color:red" ng-show="studentForm.name.$touched && studentForm.name.$invalid">
+      Name is required
+    </span>
+    <br><br>
+
+    <!-- Email -->
+    <label>Email:</label>
+    <input type="email" name="email" ng-model="student.email" required>
+    <span style="color:red" ng-show="studentForm.email.$touched && studentForm.email.$invalid">
+      Enter valid email
+    </span>
+    <br><br>
+
+    <!-- Age -->
+    <label>Age:</label>
+    <input type="number" name="age" ng-model="student.age" min="18" max="30" required>
+    <span style="color:red" ng-show="studentForm.age.$touched && studentForm.age.$invalid">
+      Age must be between 18 and 30
+    </span>
+    <br><br>
+
+    <!-- Password -->
+    <label>Password:</label>
+    <input type="password" name="password" ng-model="student.password" ng-minlength="6" required>
+    <span style="color:red" ng-show="studentForm.password.$touched && studentForm.password.$invalid">
+      Minimum 6 characters required
+    </span>
+    <br><br>
+
+    <!-- Submit Button -->
+    <button type="submit" ng-disabled="studentForm.$invalid">
+      Register
+    </button>
+
+  </form>
+
+  <script>
+    var app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.student = {};
+    });
+  </script>
+
+</body>
+</html>
